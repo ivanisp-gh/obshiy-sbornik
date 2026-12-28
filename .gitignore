@@ -1,0 +1,11 @@
+data/
+.venv/
+__pycache__/
+.env
+review.tsv
+candidate.json
+candidate.tmp
+.train/
+handwriting/
+candidate_ocr.npz
+candidate_ocr.tmp.npz

@@ -1,0 +1,15 @@
+Cyrillic handwriting recognition weights (letters.npz), 2026.
+Source: CoMNIST, Gregory Vial and contributors.
+https://github.com/GregVial/CoMNIST
+https://github.com/GregVial/CoMNIST/blob/master/misc/contributors.md
+Source Cyrillic.zip Git blob 0092e7443e62ec3fd270d4ac8a682e1e3542d12c.
+
+The source dataset and this adaptation (letters.npz) are made available
+under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: selected the Russian alphabet, removed identical images, normalized
+the ink, extracted gradient and density features, and trained a classifier.
+The original images are not distributed in this package. No endorsement
+by the original authors is implied. When sharing these weights or adaptations,
+retain attribution, indicate changes and use the same license.

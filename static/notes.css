@@ -1,0 +1,60 @@
+.notebook{border:1px solid #cbd4da;border-radius:13px;overflow:hidden;background:white}
+.notebook [hidden],.live[hidden]{display:none}
+label[for=note-text]{margin-bottom:9px}
+.note-tools,.operators,.markers,#formula-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.note-tools{background:#f6f7f8;border-bottom:1px solid var(--line);padding:10px 14px;justify-content:space-between}
+.note-tools button,#formula-actions button{background:transparent;color:var(--ink);font-weight:500;min-height:34px;padding:5px 8px;border-radius:6px}
+.note-tools button:hover,#formula-actions button:hover{background:#e2e8ec}
+.operators button{font:23px Georgia,serif;min-width:35px}
+.operators button:last-child{font-size:17px}
+.markers button{font-size:14px}
+.markers button:has(span){padding:4px}
+.markers span{width:23px;height:23px;display:block;border-radius:7px;box-shadow:inset 0 0 0 1px #172e4324}
+.markers [data-wrap=box]{border:1px dashed #7e8d9b}
+#note-text:not([hidden]){margin:0;border:none;border-radius:0;display:block;padding:18px 19px;min-height:205px;font:16px/1.65 Arial,sans-serif}
+#note-text:focus{outline:2px solid #bd5a3666;outline-offset:-2px}
+#tool-status:not(:empty){padding:8px 18px;color:var(--rust)}
+.rich-note{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.75}
+.rich-note .katex,.rich-note .katex-display{white-space:nowrap;overflow-wrap:normal}
+.equation-block{display:block;overflow-x:auto;padding:14px 0;font-size:1.12em}
+.katex-display{margin:0 auto;width:max-content;max-width:none;padding:.25em .6em}
+.ink-yellow{background:#ffe897}
+.ink-mint{background:#afead6}
+.ink-blue{background:#bfdcff}
+.ink-pink{background:#ffc9d4}
+.rich-note :is(.ink-yellow,.ink-mint,.ink-blue,.ink-pink){padding:2px 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:#192f43}
+.ink-box{display:block;border:1px solid #cb937a;border-left:4px solid var(--rust);padding:14px 18px;border-radius:9px;background:#fffcf6;color:var(--ink)}
+.dark :is(.notebook,.note-tools,.ink-box){background:#172536;border-color:#48586c}
+.dark .note-tools button:hover,.dark #formula-actions button:hover{background:#213447}
+@media(max-width:650px){
+ .note-tools{padding:8px}
+ .operators,.markers{gap:2px}
+ .note-tools button{padding:4px 6px}
+ .ink-box{padding:10px}
+}
+.dark .ink-box{border-left-color:var(--rust)}
+#composition .ProseMirror{outline:none;padding:22px 26px;min-height:290px;white-space:pre-wrap;position:relative;word-break:break-word;cursor:text}
+#composition .ProseMirror:focus{box-shadow:inset 0 0 0 2px #c38a703d}
+#composition .ProseMirror-selectednode{outline:2px solid #c6805c}
+#composition .equation-inline,#composition .equation-block{cursor:pointer}
+#composition .equation-inline{display:inline-block;vertical-align:middle;max-width:100%;overflow:auto}
+#composition .equation-block:hover,#composition .equation-inline:hover{background:#d49e7415}
+#composition .equation-block.writing{text-align:center;padding:8px 0}
+#formula-actions{padding:7px 15px;border-bottom:1px solid var(--line);font-size:14px}
+#formula-actions button{font-size:14px;padding:5px 8px}
+#formula-actions #primes{color:var(--rust)}
+#formula-actions #delete-math{margin-left:auto;color:var(--muted)}
+#formula-actions #finish-math{background:var(--ink);color:var(--paper);padding:6px 15px}
+math-field{display:inline-block;max-width:100%;font-size:1.28em;vertical-align:middle;background:var(--paper);color:var(--ink);border:1px solid #d48765;border-radius:9px;padding:5px 12px;min-width:76px;--caret-color:var(--rust);--primary:var(--rust);--selection-background-color:#fbce8d66;outline:none}
+math-field::part(menu-toggle){display:none}
+math-field::part(virtual-keyboard-toggle){color:var(--muted)}
+math-field:focus-within{outline:none}
+#composition .ink-box{margin:8px 0}
+@media(max-width:650px){
+#composition .ProseMirror{padding:15px}
+#formula-actions{padding:6px;gap:3px}
+#formula-actions button{font-size:12px}
+}
+#formula-actions[hidden],#formula-actions button[hidden],#note-text[hidden]{display:none}
+#composition .ProseMirror:empty:before{content:'Начните писать конспект…';color:var(--muted);pointer-events:none}
+#composition .ProseMirror .katex{user-select:none}
